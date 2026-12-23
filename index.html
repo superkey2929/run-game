@@ -20,7 +20,7 @@ body{background:#ffd21f;color:#1c2226;font:700 16px/1.5 "Zen Kaku Gothic New","H
 </style></head><body>
 <main id="lock"><svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#1c2226" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M62 164l-14 22M138 164l14 22" fill="none"/><path d="M34 66a28 28 0 0 1 46-30zM166 66a28 28 0 0 0-46-30z" fill="#cfd6da"/><circle cx="100" cy="106" r="66" fill="#e8432b"/><circle cx="100" cy="106" r="50" fill="#fff"/><path d="M68 84l20 12M132 84l-20 12M76 134l9-8 10 8 10-8 10 8 9-8" fill="none"/></g><circle cx="82" cy="106" r="6"/><circle cx="118" cy="106" r="6"/></svg>
 <form id="lf"><h1>発車まで走れ</h1><label for="lp">合言葉を入れてね</label><input id="lp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required><button id="lb">ひらく</button><p id="lm" role="status"></p></form></main>
-<script src="data.js"></script>
+<script src="data.js?v=a6881acce6"></script>
 <script>
 {const $=i=>document.getElementById(i),L=window.LOCKED,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),K='hassha.key';
 const load=()=>{try{return localStorage.getItem(K)}catch{return null}},keep=v=>{try{v?localStorage.setItem(K,v):localStorage.removeItem(K)}catch{}};
