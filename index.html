@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>発車まで走れ 通学編</title>
+<meta name="claude:search" content="合言葉を入れると始まる3Dのランゲーム。最初の画面には目覚まし時計の絵と入力欄だけが出る。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style id="ls">
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#ffd21f;color:#1c2226;font:700 16px/1.5 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+#lock{min-height:100%;display:grid;grid-template-rows:1fr auto;max-width:520px;margin:auto}
+#lock svg{width:min(62vw,260px);margin:auto;display:block}
+#lock form{background:#fff;border-top:8px solid #e8432b;padding:18px 20px calc(24px + env(safe-area-inset-bottom))}
+#lock h1{font-size:clamp(30px,9vw,42px);font-weight:900;line-height:1.1;margin:0 0 12px}
+#lock label{display:block;margin-bottom:6px}
+#lock input{font:inherit;width:100%;min-height:52px;padding:0 14px;border:2px solid #8b969b;border-radius:8px;background:#fff;color:inherit}
+#lock button{font:inherit;font-size:20px;font-weight:900;width:100%;min-height:56px;margin-top:10px;border:0;border-radius:8px;background:#e8432b;color:#fff;cursor:pointer}
+#lock button:disabled{opacity:.6}#lock input:focus-visible,#lock button:focus-visible{outline:3px solid #1c2226;outline-offset:2px}
+#lock p{margin:10px 0 0;min-height:24px;color:#b3261c}
+</style></head><body>
+<main id="lock"><svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#1c2226" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M62 164l-14 22M138 164l14 22" fill="none"/><path d="M34 66a28 28 0 0 1 46-30zM166 66a28 28 0 0 0-46-30z" fill="#cfd6da"/><circle cx="100" cy="106" r="66" fill="#e8432b"/><circle cx="100" cy="106" r="50" fill="#fff"/><path d="M68 84l20 12M132 84l-20 12M76 134l9-8 10 8 10-8 10 8 9-8" fill="none"/></g><circle cx="82" cy="106" r="6"/><circle cx="118" cy="106" r="6"/></svg>
+<form id="lf"><h1>発車まで走れ</h1><label for="lp">合言葉を入れてね</label><input id="lp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required><button id="lb">ひらく</button><p id="lm" role="status"></p></form></main>
+<script src="data.js"></script>
+<script>
+{const $=i=>document.getElementById(i),L=window.LOCKED,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),K='hassha.key';
+const load=()=>{try{return localStorage.getItem(K)}catch{return null}},keep=v=>{try{v?localStorage.setItem(K,v):localStorage.removeItem(K)}catch{}};
+async function derive(p){const t=p.normalize('NFKC').replace(/\s+/g,''),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(t),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:b64(L.salt),iterations:600000,hash:'SHA-256'},k,256))}
+async function open_(raw){const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(L.iv)},k,b64(L.ct)),n=new DataView(p).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(p,4,n)));
+  window.CHAR=h.char;window.CHAR.bin=p.slice(4+n);delete window.LOCKED;$('ls').textContent=h.css;document.body.innerHTML=h.body;const s=document.createElement('script');s.type='module';s.textContent=h.js;document.body.append(s)}
+$('lf').onsubmit=async e=>{e.preventDefault();const b=$('lb'),m=$('lm');b.disabled=true;b.textContent='確認中';m.textContent='';let r;try{r=await derive($('lp').value);await open_(r);keep(btoa(String.fromCharCode(...r)))}catch(x){b.disabled=false;b.textContent='ひらく';m.textContent=self.crypto?.subtle?'合言葉がちがうみたい。':'このブラウザでは開けません。SafariかChromeで開いてください。'}};
+const sv=load();if(sv){$('lb').disabled=true;$('lb').textContent='読み込み中';open_(b64(sv)).catch(()=>{keep(null);$('lb').disabled=false;$('lb').textContent='ひらく'})}}
+</script></body></html>
